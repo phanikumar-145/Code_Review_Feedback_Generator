@@ -1,238 +1,153 @@
-# AI Code Review and Feedback Generator
+# AI Code Review Feedback Generator
 
 ## Project Overview
 
-The AI Code Review and Feedback Generator is an application that uses Large Language Models to analyze Python code and provide automated code review feedback.
+AI Code Review Feedback Generator is a Streamlit application that uses a large language model to review submitted Python code and return structured feedback.
 
-Users can paste their Python code into the application. The system analyzes the submitted code and generates detailed errors, improvement suggestions, corrected code, and an overall code quality assessment.
+The application sends the code to the Llama 3.1 8B Instant model through Groq. LangChain manages the prompt and model pipeline, while Pydantic validates the expected response structure.
 
-The application uses Llama 3.1 through the Groq API, LangChain for LLM orchestration, and Pydantic for structured output validation.
+The review includes identified errors, improvement suggestions, a code quality classification, corrected code, and a review summary.
 
-The frontend is developed using Streamlit, providing an interactive interface for submitting code and viewing review results.
+## Features
 
-## Key Features
+- Submit Python code through a Streamlit text area.
+- Review code using the Groq-hosted Llama model.
+- Identify potential syntax errors, bugs, and style issues.
+- Receive improvement suggestions.
+- Generate a suggested corrected version of the code.
+- Display an overall code quality classification.
+- Return structured output using Pydantic.
+- Present feedback and corrected code in a Streamlit interface.
 
-- Automated Python code review using an LLM.
-- Identification of potential syntax errors, bugs, and coding issues.
-- Detailed error descriptions.
-- Suggestions for improving code quality and readability.
-- AI-generated corrected code.
-- Overall code quality assessment.
-- Structured AI responses using Pydantic.
-- Interactive Streamlit interface.
-- LangChain-based LLM integration.
-- Error handling for AI response and parsing failures.
+## Technology Stack
 
-## Technologies Used
-
-| Category | Technologies |
+| Category | Technology |
 |---|---|
-| Programming Language | Python |
+| Programming language | Python |
 | Frontend | Streamlit |
-| Large Language Model | Llama 3.1 8B Instant |
-| LLM Provider | Groq |
-| LLM Orchestration | LangChain |
-| Structured Output | Pydantic |
-| Configuration | Python dotenv |
-
-## Project Architecture
-
-The application follows a simple frontend and backend structure.
-
-1. The user enters Python code in the Streamlit application.
-2. The frontend passes the submitted code to the backend function.
-3. The backend creates a LangChain processing pipeline.
-4. The prompt instructs the LLM to act as a senior Python developer and review the submitted code.
-5. Groq processes the prompt using the Llama 3.1 model.
-6. Pydantic Output Parser validates and structures the response.
-7. The backend returns the review results.
-8. Streamlit displays errors, suggestions, corrected code, and the overall quality assessment.
+| LLM provider | Groq |
+| Model | Llama 3.1 8B Instant |
+| LLM orchestration | LangChain |
+| Structured output validation | Pydantic |
+| Environment configuration | python-dotenv |
 
 ## Project Structure
 
 ```text
 Code_Review_Feedback_Generator/
-|
 ├── app.py
 ├── main.py
+├── requirements.txt
+├── .env.example
 ├── .gitignore
 └── README.md
 ```
 
-### File Description
+## How It Works
 
-| File | Description |
-|---|---|
-| app.py | Streamlit frontend for submitting Python code and displaying review results. |
-| main.py | Backend logic for Groq integration, LangChain processing, and structured output generation. |
-| .gitignore | Specifies files and folders that should not be tracked by Git. |
-| README.md | Project documentation. |
+1. The user pastes Python code into the Streamlit interface.
+2. The application checks that the input is not empty.
+3. `app.py` calls `run_code_review()` from `main.py`.
+4. The backend creates a LangChain prompt that asks the model to review the code.
+5. The prompt, Groq chat model, and Pydantic output parser are connected into a processing chain.
+6. The model returns feedback in the requested structured format.
+7. The application displays errors, suggestions, corrected code, code quality, and a summary.
 
-## How the Code Review Works
+## Review Output
 
-### 1. Code Input
-
-Users paste their Python source code into the Streamlit text area.
-
-### 2. Prompt Engineering
-
-The backend uses role-based prompting to instruct the LLM to behave like a senior Python developer.
-
-The model is instructed to analyze:
-
-- Syntax errors.
-- Programming bugs.
-- Code quality issues.
-- Readability.
-- Efficiency.
-- Python coding practices.
-
-### 3. LLM Processing
-
-The application uses Groq's Llama 3.1 8B Instant model to analyze the submitted code.
-
-The LangChain pipeline connects the prompt, language model, and output parser.
-
-### 4. Structured Output Generation
-
-Pydantic defines the expected response structure through the following fields:
+The backend defines the following fields in its Pydantic model:
 
 | Field | Description |
 |---|---|
-| detailed_errors | List of identified code errors with explanations. |
-| improvement_suggestions | Recommendations for improving the code. |
-| code_quality_level | Overall quality classification. |
-| fixed_code | AI-generated corrected version of the submitted code. |
-| review_summary | Summary of the code review. |
+| `detailed_errors` | List of potential errors and explanations. |
+| `improvement_suggestions` | Recommendations for improving the code. |
+| `code_quality_level` | Model-generated Low, Medium, or High classification. |
+| `fixed_code` | Suggested corrected version of the submitted code. |
+| `review_summary` | Short summary of the review. |
 
-### 5. Result Display
+The quality classification is generated by the language model and is not a score from a formal static-analysis tool.
 
-The Streamlit application displays the generated review in separate sections.
+## Setup
 
-Users can compare the identified issues with the corrected code.
-
-## Application Interface
-
-The application provides the following sections:
-
-### Code Input
-
-A text area where users can paste their Python source code.
-
-### Identified Errors
-
-Displays the errors identified by the AI model.
-
-### Improvement Suggestions
-
-Provides recommendations to improve code readability, efficiency, and coding practices.
-
-### Corrected Code
-
-Displays the AI-generated corrected version with Python syntax highlighting.
-
-### Code Quality Assessment
-
-Displays the overall code quality level returned by the model.
-
-### Review Summary
-
-Provides a concise summary of the analysis.
-
-## Installation and Setup
-
-### 1. Clone the Repository
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/phanikumar-145/Code_Review_Feedback_Generator.git
-```
-
-### 2. Navigate to the Project Directory
-
-```bash
 cd Code_Review_Feedback_Generator
 ```
 
-### 3. Create a Virtual Environment
+### 2. Create a virtual environment
 
 ```bash
 python -m venv venv
 ```
 
-Activate the environment on Windows:
+Activate it on Windows PowerShell:
 
-```bash
-venv\Scripts\activate
+```powershell
+venv\Scripts\Activate.ps1
 ```
 
-### 4. Install Dependencies
+### 3. Install dependencies
 
 ```bash
-pip install streamlit python-dotenv langchain langchain-groq langchain-core pydantic
+pip install -r requirements.txt
 ```
 
-### 5. Configure the Groq API Key
+### 4. Configure the Groq API key
 
-Create a `.env` file in the project directory:
+Create a local `.env` file in the project root. Use `.env.example` as a template:
 
 ```env
-GROQ_API_KEY=your_groq_api_key
+GROQ_API_KEY=your_actual_groq_api_key
 ```
 
-Replace the placeholder with your actual Groq API key.
+Replace the placeholder with your own API key. Do not upload `.env` or expose your API key in source code.
 
-Never upload your real API key to GitHub.
-
-### 6. Run the Application
+### 5. Run the application
 
 ```bash
 streamlit run app.py
 ```
 
-The application will open in your browser.
+Open the local URL printed by Streamlit in your browser.
 
-## Example Input
+## Usage
 
-```python
-def add_numbers(a, b):
-    result = a + b
-    print("Result:", result)
+1. Start the Streamlit application.
+2. Paste Python code into the input area.
+3. Select **Run Full Review**.
+4. Review the reported errors and improvement suggestions.
+5. Read the suggested corrected code and review summary.
 
-add_numbers(10)
-```
+Always inspect and test suggested changes before using them in a real project.
 
-## Expected Review Output
+## Limitations
 
-The AI reviewer should examine the function call and identify that the required second argument is missing.
+- The current interface accepts pasted Python code; it does not provide a source-file upload workflow.
+- The model may miss bugs or report issues that are not actual errors.
+- Generated corrected code is a suggestion and is not automatically executed or tested.
+- The code quality category is model-generated and does not represent a formal quality measurement.
+- The application depends on Groq API availability, rate limits, and a valid API key.
+- The current prompt is designed for Python code.
 
-It may provide:
+## Recommended Improvements
 
-- An explanation of the error.
-- A suggestion to provide both arguments.
-- A corrected function call.
-- An overall code quality assessment.
-- A summary of the review.
+- Add Python file upload support.
+- Add line-by-line feedback with line numbers.
+- Integrate Ruff, Pylint, or Flake8 for static analysis.
+- Add unit-test generation and test execution in a safe, isolated environment.
+- Add security checks for common vulnerabilities.
+- Add configurable review criteria and output detail.
+- Improve error handling without displaying raw exception details to end users.
+- Add downloadable review reports.
 
-The actual feedback depends on the model response.
+## Security
 
-## Future Improvements
-
-- Support additional programming languages such as Java, JavaScript, and C++.
-- Add code complexity analysis.
-- Integrate static analysis tools such as Pylint and Flake8.
-- Add security vulnerability detection.
-- Provide line-by-line code review comments.
-- Add code quality scoring with defined evaluation criteria.
-- Allow users to upload Python files.
-- Add downloadable code review reports.
-- Add review history and comparison between code versions.
-- Add unit test generation.
-
-## Important Note
-
-This application uses an LLM to generate code review feedback. Its suggestions and corrected code should be manually reviewed and tested before being used in production.
-
-The generated feedback is not guaranteed to identify every bug, security issue, or logical error.
+- Store the Groq API key in a local `.env` file.
+- Keep `.env` excluded from Git.
+- Do not execute submitted or AI-generated code automatically.
+- If code execution is added in the future, use a properly isolated sandbox with strict resource and permission limits.
 
 ## Author
 
